@@ -1,0 +1,6 @@
+#weatherbox {
+	width: fit-content;
+	background-color: cornflowerblue;
+	padding: 1em;
+	box-shadow: 10px 10px 5px gray;
+}
