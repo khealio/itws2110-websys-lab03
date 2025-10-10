@@ -8,5 +8,5 @@ xhttp.onreadystatechange = function () {
 		document.getElementById("description").innerHTML = weatherJSON.name + ", " + weatherJSON.sys.country + ": " + weatherJSON.weather[0].description;
 	}
 };
-xhttp.open("GET", "https://api.openweathermap.org/data/2.5/weather?lat=42.73&lon=-73.68&appid=8ea67f4c6001182b35058aa960551565", true);
+xhttp.open("GET", "https://api.openweathermap.org/data/2.5/weather?lat=42.73&lon=-73.68&appid=API_KEY", true);
 xhttp.send();
