@@ -1,6 +1,53 @@
+.jersey-10-regular {
+  font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+body {
+	font-family: "Jersey 10";
+	font-size: larger;
+}
+
 #weatherbox {
 	width: fit-content;
 	background-color: cornflowerblue;
 	padding: 1em;
 	box-shadow: 10px 10px 5px gray;
+}
+
+#description-container {
+	display: inline-block;
+	vertical-align: middle;
+}
+
+#verbose-description-container {
+	display: flex;
+	width: fit-content;
+	margin-top: -1em;
+	margin-left: auto;
+	margin-right: auto;
+	line-height: 1;
+}
+
+#verbose-description {
+	text-align: center;
+}
+
+#icon-container {
+	display: inline-block;
+	vertical-align: middle;
+}
+
+#temperature {
+	vertical-align:bottom;
+}
+
+#weather-icon {
+	width: 2em;
+}
+
+#attribution {
+	margin-top: 2em;
+	font-size: small;
 }

@@ -4,8 +4,30 @@ xhttp.onreadystatechange = function () {
 	/* readyState 4 means the request is completed, 200 means OK */
 	if (this.readyState == 4 && this.status == 200) {
 		weatherJSON = JSON.parse(this.responseText);
-		/* Perform your logic here. */
-		document.getElementById("description").innerHTML = weatherJSON.name + ", " + weatherJSON.sys.country + ": " + weatherJSON.weather[0].description;
+
+		/* set description to current weather */
+		document.getElementById("description").innerHTML = weatherJSON.name + ", " + weatherJSON.sys.country 
+														 + ": " + weatherJSON.weather[0].description + ", " 
+														 + (Math.round( (weatherJSON.main.temp * 1.8 - 459.67) * 10 ) / 10) + " &degF";
+		/* set weather icon */
+		if (weatherJSON.weather[0].description.includes("rain")) {
+			document.getElementById("icon-container").innerHTML = "<img id='weather-icon' src='icons/drop.png' alt='raindrop pixel art'></img>";
+		}
+		else if (weatherJSON.weather[0].description.includes("clouds")) {
+			document.getElementById("icon-container").innerHTML = "<img id='weather-icon' src='icons/cloud.png' alt='cloud pixel art'></img>";
+		}
+		else {
+			document.getElementById("icon-container").innerHTML = "<img id='weather-icon' src='icons/sun.png' alt='sun pixel art'></img>";
+		}
+
+		/* set verbose weather description */
+		document.getElementById("verbose-description").innerHTML = "It feels like " + (Math.round( (weatherJSON.main.feels_like * 1.8 - 459.67) * 10 ) / 10) + " &degF"
+																 + "<br>The humidity is " + weatherJSON.main.humidity + "%";
+		
+		/* add rain chance if it exists - need to test whether this works */
+		if (weatherJSON.rain) {
+			document.getElementById("verbose-description").innerHTML += "<br>There is a " + weatherJSON.rain["1h"] + "% chance of rain within the hour.";
+		}
 	}
 };
 xhttp.open("GET", "https://api.openweathermap.org/data/2.5/weather?lat=42.73&lon=-73.68&appid=API_KEY", true);

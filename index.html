@@ -4,10 +4,23 @@
 	<title>KWeather Was Taken</title>
 	<link rel="stylesheet" href="style.css">
 	<script src="scripts/weatherAPIRequest.js"></script>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
 </head>
 
 <body>
 	<div id="weatherbox">
-		<p id="description"></p>
+		<div id="icon-container"></div>
+		<div id="description-container">
+			<p id="description"></p>
+		</div>
+
+		<div id="verbose-description-container">
+			<p id="verbose-description"></p>
+		</div>
+	</div>
+	<div id="attribution">
+		<a href="https://www.flaticon.com/free-icons/pixel" title="pixel icons">Pixel icons by Flaticon</a>
 	</div>
 </body>
